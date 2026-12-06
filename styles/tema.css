@@ -1,0 +1,5 @@
+/* Token warna. Tema aktif ditentukan atribut data-tema pada <html> (terang/gelap). */
+:root{--latar:#FAF4E8;--kartu:#fff;--garis:#E6D9C0;--teks:#2A1A1A;--redup:#6B5F58;--aksen:#6B1E2E;--emas:#C9A24B;--pil:#F1DFC4;--tombol:#6B1E2E;--tombol-teks:#FAF4E8;--sukses:#1E5B34;--galat:#9B1C1C}
+:root[data-tema="gelap"]{--latar:#1E1B1A;--kartu:#2A2523;--garis:#3D3431;--teks:#EDE4D3;--redup:#B8AAA0;--aksen:#E8C873;--emas:#E8C873;--pil:#4A3A2E;--tombol:#E8C873;--tombol-teks:#1E1B1A;--sukses:#7FD39B;--galat:#F19A9A}
+:root{--ukuran-baca:20px;--jarak-baris:1.8;color-scheme:light}
+:root[data-tema="gelap"]{color-scheme:dark}
