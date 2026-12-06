@@ -4,7 +4,10 @@ let janji = null;
 export function buka() {
   if (!janji) janji = new Promise((ok, gagal) => {
     if (!('indexedDB' in globalThis)) return gagal(new Error('IndexedDB tidak tersedia'));
+    // Jika browser tidak menjawab (diblokir/macet), menyerah setelah 4 detik agar aplikasi tetap tampil.
+    const batas = setTimeout(() => gagal(new Error('Penyimpanan perangkat tidak merespons')), 4000);
     const r = indexedDB.open(NAMA, VERSI);
+    r.onblocked = () => gagal(new Error('Penyimpanan perangkat terkunci oleh tab lain'));
     r.onupgradeneeded = () => {
       const d = r.result;
       d.createObjectStore('kategori', { keyPath: 'id' });
@@ -14,8 +17,8 @@ export function buka() {
       d.createObjectStore('riwayat', { keyPath: 'id' });
       d.createObjectStore('pengaturan');
     };
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => gagal(r.error);
+    r.onsuccess = () => { clearTimeout(batas); ok(r.result); };
+    r.onerror = () => { clearTimeout(batas); gagal(r.error); };
   });
   return janji;
 }

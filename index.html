@@ -9,8 +9,15 @@
 <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
-<main id="app" tabindex="-1"><p class="redup">Memuat…</p></main>
+<main id="app" tabindex="-1"><p class="redup" data-awal>Memuat…</p></main>
 <nav id="nav" aria-label="Menu utama"></nav>
 <script type="module" src="src/main.js"></script>
+<script>
+/* Pengaman: jika aplikasi tidak mulai dalam 10 detik, tampilkan petunjuk alih-alih "Memuat…" selamanya. */
+setTimeout(function () {
+  var a = document.querySelector('[data-awal]');
+  if (a) a.outerHTML = '<h1>Aplikasi belum bisa dimulai</h1><p>Muat ulang dengan Ctrl+Shift+R. Jika tetap sama, buka Console (F12) dan kirim pesan galat yang tampil.</p>';
+}, 10000);
+</script>
 </body>
 </html>
