@@ -17,7 +17,7 @@ export async function render() {
     <form id="formCari" role="search" style="margin:14px 0"><label class="redup" for="q">Cari paritta, kata Pali, terjemahan</label><input type="search" id="q" placeholder="Ketik di sini"></form>
     <h2>Kategori</h2><div class="grid">${kategori}</div>
     <h2>Terakhir dibaca</h2>
-    ${terakhir ? `<a class="kartu emas" href="#/baca/${encodeURIComponent(terakhir.id)}"><div><b>${esc(terakhir.judul)}</b><div class="redup">${esc(terakhir.kategori_nama)} · ${waktu(riw[0].waktu)}</div></div></a>` : kosong('Belum ada bacaan. Pilih kategori untuk mulai.')}
+    ${terakhir ? `<a class="kartu emas" href="#/baca/${encodeURIComponent(terakhir.id)}"><div><b>${esc(terakhir.judul)}</b><div class="redup">${esc(terakhir.kategori_nama)}${riw[0].bait > 1 ? ' · bait ' + riw[0].bait : ''} · ${waktu(riw[0].waktu)}</div></div></a>` : kosong('Belum ada bacaan. Pilih kategori untuk mulai.')}
     <h2>Favorit</h2>${favorit || kosong('Belum ada favorit.')}
     <p><a href="#/riwayat">Lihat riwayat bacaan</a></p>`;
 }

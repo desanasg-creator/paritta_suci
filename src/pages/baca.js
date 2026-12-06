@@ -1,6 +1,6 @@
 import { esc } from '../util.js';
 import { muatSemua } from '../services/data.js';
-import { daftarFavorit, alihkanFavorit, catatRiwayat } from '../services/koleksi.js';
+import { daftarFavorit, alihkanFavorit, catatRiwayat, ambilPosisi } from '../services/koleksi.js';
 import { muatTampilan, ubahTampilan } from '../services/tampilan.js';
 import { kosong } from '../components/kartu.js';
 
@@ -28,7 +28,18 @@ export async function render([id]) {
     <p class="redup">Sumber: ${esc(ref ? `${ref.judul_sumber}, ${ref.penerbit}` : 'tidak dicantumkan')}</p>
     <div class="atas">${sebelum ? `<a class="tombol" href="#/baca/${encodeURIComponent(sebelum.id)}">‹ Sebelumnya</a>` : '<span></span>'}${sesudah ? `<a class="tombol" href="#/baca/${encodeURIComponent(sesudah.id)}">Berikutnya ›</a>` : ''}</div>`;
 }
-export function pasang(root, [id]) {
+export async function pasang(root, [id]) {
+  // Pulihkan posisi terakhir, lalu simpan posisi baru saat pembaca menggulir.
+  const pos = await ambilPosisi(id);
+  if (pos?.bait > 1) root.querySelector('#bait-' + pos.bait)?.scrollIntoView();
+  let tunda;
+  const pengamat = new IntersectionObserver(daftar => {
+    const tampak = daftar.filter(x => x.isIntersecting).pop();
+    if (!tampak) return;
+    clearTimeout(tunda);
+    tunda = setTimeout(() => catatRiwayat(id, +tampak.target.id.replace('bait-', '')), 600);
+  }, { rootMargin: '0px 0px -60% 0px' });
+  root.querySelectorAll('.bait').forEach(b => pengamat.observe(b));
   root.querySelector('[role=toolbar]').addEventListener('click', async e => {
     const tombol = e.target.closest('[data-aksi]'); if (!tombol) return;
     const t = await muatTampilan();
